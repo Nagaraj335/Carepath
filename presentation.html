@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CAREPATH.AI - Hackathon Presentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0f1e 0%, #1a1f3a 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .presentation {
+            display: flex;
+            height: 100vh;
+            width: 100%;
+        }
+
+        .slides-container {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            padding: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            top: 0;
+            left: 0;
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 10;
+        }
+
+        .slide.prev {
+            opacity: 0;
+            z-index: 5;
+        }
+
+        /* Slide backgrounds */
+        .slide-1 { background: linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(139,92,246,0.1) 100%); }
+        .slide-2 { background: linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(59,130,246,0.1) 100%); }
+        .slide-3 { background: linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(251,191,36,0.1) 100%); }
+        .slide-4 { background: linear-gradient(135deg, rgba(59,130,246,0.1) 0%, rgba(34,197,94,0.1) 100%); }
+        .slide-5 { background: linear-gradient(135deg, rgba(251,191,36,0.1) 0%, rgba(139,92,246,0.1) 100%); }
+        .slide-6 { background: linear-gradient(135deg, rgba(34,197,94,0.1) 0%, rgba(139,92,246,0.1) 100%); }
+        .slide-7 { background: linear-gradient(135deg, rgba(139,92,246,0.1) 0%, rgba(34,197,94,0.1) 100%); }
+
+        h1 {
+            font-size: 4.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #22c55e 0%, #8b5cf6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h2 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #22c55e;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #fbbf24;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .tagline {
+            font-size: 2rem;
+            color: #94a3b8;
+            font-weight: 300;
+            margin-bottom: 40px;
+        }
+
+        .subtitle {
+            font-size: 2rem;
+            color: #64748b;
+            margin-bottom: 50px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 12px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(34, 197, 94, 0.1);
+            border-color: rgba(34, 197, 94, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .feature-card h3 {
+            margin-bottom: 15px;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-top: 40px;
+        }
+
+        .metric {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+            padding: 20px 30px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+        }
+
+        .metric-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #22c55e;
+        }
+
+        .metric-label {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-top: 5px;
+        }
+
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        button {
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.5);
+            color: #22c55e;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            background: rgba(34, 197, 94, 0.3);
+            border-color: #22c55e;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2rem;
+            color: #64748b;
+            z-index: 100;
+        }
+
+        .tech-stack {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .tech-section h3 {
+            margin-bottom: 20px;
+            color: #22c55e;
+        }
+
+        .tech-item {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 1.2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 8px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
+        }
+
+        .impact-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .impact-list li {
+            padding: 15px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.3rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .impact-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #22c55e;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 1200px) {
+            .slide {
+                padding: 60px;
+            }
+            
+            h1 { font-size: 3rem; }
+            h2 { font-size: 2.5rem; }
+            p { font-size: 1.2rem; }
+            .tagline { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation">
+        <div class="slides-container">
+            <!-- Slide 1: Title -->
+            <div class="slide slide-1 active">
+                <h1>CAREPATH.AI</h1>
+                <p class="tagline">Your Care Companion</p>
+                <p style="font-size: 1.8rem; margin-top: 40px; color: #a8d5ba;">Supporting the people who support patients</p>
+                <p style="margin-top: 60px; color: #64748b;">AI-powered health tracking for caregivers 💚</p>
+            </div>
+
+            <!-- Slide 2: The Problem -->
+            <div class="slide slide-2">
+                <h2>The Challenge</h2>
+                <ul class="impact-list">
+                    <li>Caregivers struggle to track patient health consistently</li>
+                    <li>No unified place to log daily wellness metrics</li>
+                    <li>Difficult to spot health patterns and early warnings</li>
+                    <li>Overwhelming stress without proper data-driven insights</li>
+                    <li>Hard to remember medication adherence</li>
+                </ul>
+            </div>
+
+            <!-- Slide 3: The Solution -->
+            <div class="slide slide-3">
+                <h2>The Solution</h2>
+                <p>An intelligent health companion that makes daily caregiving easier with:</p>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">📝</div>
+                        <h3>Daily Check-ins</h3>
+                        <p>Simple 6-question form tracking appetite, sleep, pain, mood, energy & medication</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI Insights</h3>
+                        <p>Pattern detection with confidence scoring (70-95%)</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">⚠️</div>
+                        <h3>Smart Alerts</h3>
+                        <p>Critical health concerns flagged automatically</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 4: Game-Changing Features -->
+            <div class="slide slide-4">
+                <h2>Game-Changing Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Health Goals</h3>
+                        <p>Set wellness targets with 7-90 day deadlines. Track progress with visual indicators.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h3>Weekly Summary</h3>
+                        <p>7-day trend analysis with AI-powered recommendations and pattern detection.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🚨</div>
+                        <h3>Critical Alerts</h3>
+                        <p>Intelligent detection of concerning patterns (low appetite, sleep issues, high pain)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Key Metrics & Impact -->
+            <div class="slide slide-5">
+                <h2>Impact & Metrics</h2>
+                <div class="two-column">
+                    <div>
+                        <div class="metric">
+                            <div class="metric-value">6</div>
+                            <div class="metric-label">Health Dimensions Tracked</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">92%</div>
+                            <div class="metric-label">Average AI Confidence Score</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">5</div>
+                            <div class="metric-label">Core Features</div>
+                        </div>
+                    </div>
+                    <ul class="impact-list">
+                        <li>Real-time wellness scoring</li>
+                        <li>Daily reminder notifications</li>
+                        <li>Streak tracking for consistency</li>
+                        <li>Medication adherence monitoring</li>
+                        <li>Persistent data storage</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 6: Tech Stack -->
+            <div class="slide slide-6">
+                <h2>Built with Modern Tech</h2>
+                <div class="tech-stack">
+                    <div>
+                        <div class="tech-section">
+                            <h3>Frontend ⚡</h3>
+                            <div class="tech-item">React 18 + Vite</div>
+                            <div class="tech-item">Tailwind CSS</div>
+                            <div class="tech-item">Recharts for visualization</div>
+                            <div class="tech-item">Lucide React icons</div>
+                            <div class="tech-item">15+ CSS animations</div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="tech-section">
+                            <h3>Backend 🧠</h3>
+                            <div class="tech-item">FastAPI (Python)</div>
+                            <div class="tech-item">SQLite database</div>
+                            <div class="tech-item">AI pattern analysis</div>
+                            <div class="tech-item">REST API endpoints</div>
+                            <div class="tech-item">Confidence scoring</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 7: Call to Action -->
+            <div class="slide slide-7">
+                <h2>Let's Care Smarter 💚</h2>
+                <p style="font-size: 1.8rem; margin-top: 40px;">CAREPATH.AI makes daily caregiving intelligent, intuitive, and impactful.</p>
+                <div style="margin-top: 60px;">
+                    <p style="color: #94a3b8; font-size: 1.3rem;">→ Demo available at <span style="color: #22c55e; font-weight: bold;">localhost:5177</span></p>
+                    <p style="color: #94a3b8; font-size: 1.3rem; margin-top: 20px;">→ Full-stack, AI-powered, production-ready</p>
+                </div>
+                <button class="cta-button">Thank You! 🙏</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current">1</span> / <span id="total">7</span>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevSlide()">← Previous</button>
+        <button onclick="nextSlide()">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        document.getElementById('total').textContent = totalSlides;
+
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active', 'prev'));
+            slides[n].classList.add('active');
+            document.getElementById('current').textContent = n + 1;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === ' ') { e.preventDefault(); nextSlide(); }
+        });
+
+        showSlide(0);
+    </script>
+</body>
+</html>
